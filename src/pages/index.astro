@@ -1,0 +1,496 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { CONTACT_EMAIL, FORM_ENDPOINT } from '../config';
+
+/* Icons: einfache Strichsymbole (24er Raster), Pfade je Funktion */
+const icon = {
+  door: 'M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M15 12h.01',
+  check: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+  dumbbell: 'M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11',
+  bell: 'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0',
+  lifebuoy: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24',
+  chart: 'M3 3v18h18M7 15l4-4 3 3 5-6',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
+  palette: 'M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22zM7.5 10.5h.01M10.5 7h.01M15 7.5h.01',
+  racket: 'M14.5 3.5a6 6 0 0 1 0 8.5l-1.5 1.5a6 6 0 0 1-8.5-8.5L6 3.5a6 6 0 0 1 8.5 0zM6.5 14.5L3 21M20 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+};
+
+const features = [
+  {
+    icon: icon.door,
+    title: 'Zutritt per App',
+    text: 'Mitglieder öffnen die Tür mit einem QR-Code, der sich jede Minute ändert. Clubtiq prüft Vertrag, Bereich, Einweisung und Buchung, bevor die Tür aufgeht.',
+  },
+  {
+    icon: icon.check,
+    title: 'Digitale Einweisung',
+    text: 'Hausordnung und Regeln für einzelne Bereiche werden in der App bestätigt. Ohne Bestätigung kein Zutritt. Jede Änderung ist nachvollziehbar versioniert.',
+  },
+  {
+    icon: icon.users,
+    title: 'Mitglieder, Verträge & Tarife',
+    text: 'Tarife mit Bereichen und Kontingenten, Verträge, SEPA-Mandate, Tageskarten, 10er-Karten und Firmenfitness wie Wellpass, Hansefit, USC und Epassi.',
+  },
+  {
+    icon: icon.calendar,
+    title: 'Kurse & Events',
+    text: 'Mitglieder buchen in der App. Ist ein Kurs voll, rückt die Warteliste automatisch nach. Teilnehmerlisten von Events exportieren Sie mit einem Klick.',
+  },
+  {
+    icon: icon.clock,
+    title: 'Sauna, Räume & Co-Working',
+    text: 'Buchbare Zeitfenster mit Kapazität, Pausen und Monatskontingenten je Tarif. Bereiche mit Buchungspflicht öffnen nur mit gebuchtem Slot.',
+  },
+  {
+    icon: icon.dumbbell,
+    title: 'Geräte & Übungen',
+    text: 'QR-Code am Gerät scannen und passende Übungen sehen, sortiert nach Muskelgruppe – Schritt für Schritt mit Bildern und Video.',
+  },
+  {
+    icon: icon.lifebuoy,
+    title: 'Hilfe & Bereitschaft',
+    text: 'Mitglieder rufen Hilfe aus der App. Zuerst wird die Bereitschaft laut Plan informiert, ohne Reaktion das ganze Team. Ideal für Zeiten ohne Personal vor Ort.',
+  },
+  {
+    icon: icon.bell,
+    title: 'Mitteilungen',
+    text: 'Neuigkeiten, Kursausfälle oder Wartungen per Push und im Postfach der App – an alle oder gezielt an einzelne Tarife und Bereiche.',
+  },
+  {
+    icon: icon.chart,
+    title: 'Dashboard & Auswertung',
+    text: 'Besuche, Auslastung, Verträge und offene Aufgaben auf einen Blick. Jede Person im Team ordnet sich ihre Kacheln selbst an.',
+  },
+  {
+    icon: icon.racket,
+    title: 'Padel mit Playtomic',
+    text: 'Platzbuchungen aus Playtomic erscheinen in Clubtiq und öffnen die Tür zur richtigen Zeit. Ihre Mitglieder buchen weiter wie gewohnt.',
+  },
+  {
+    icon: icon.palette,
+    title: 'Ihre Marke in der App',
+    text: 'Die Mitglieder-App zeigt Ihr Logo und Ihre Farben. Für Ihre Mitglieder ist es Ihre App – nicht unsere.',
+  },
+  {
+    icon: icon.shield,
+    title: 'Team, Rollen & Sicherheit',
+    text: 'Trainer sehen nur, was sie brauchen. Anmeldung mit Google, Passkey oder Zwei-Faktor-Code, jede Änderung im Protokoll.',
+  },
+];
+
+const audiences = [
+  { title: 'Fitnessstudios', text: '24/7-Studios und Studios mit Randzeiten ohne Tresen.' },
+  { title: 'Padel- & Tennisclubs', text: 'Platzbuchung über Playtomic, Zutritt über Clubtiq.' },
+  { title: 'Sauna & Wellness', text: 'Slots, Aufgusspläne und Kontingente je Tarif.' },
+  { title: 'Multisport & Co-Working', text: 'Mehrere Bereiche, ein Mitgliedsausweis in der App.' },
+];
+
+const steps = [
+  { n: '1', title: 'Registrieren', text: 'Das Mitglied lädt Ihre App, legt ein Konto an und bestätigt seine E-Mail. Clubtiq verknüpft es automatisch mit seinem Vertrag.' },
+  { n: '2', title: 'Einweisen', text: 'Hausordnung und Bereichsregeln liest und bestätigt es direkt in der App – einmal, und erneut, wenn Sie etwas Wichtiges ändern.' },
+  { n: '3', title: 'Reinkommen', text: 'Am Eingang zeigt es den Zugangscode. Clubtiq prüft in Sekunden, ob alles passt, und öffnet die Tür.' },
+  { n: '4', title: 'Hilfe holen', text: 'Klemmt etwas, meldet es sich per App. Ihre Bereitschaft bekommt sofort Bescheid – auch nachts.' },
+];
+
+const plans = [
+  {
+    name: 'Start',
+    monthly: 79,
+    yearly: 66,
+    limit: 'bis 150 aktive Mitglieder',
+    desc: 'Für kleine Clubs, die den Tresen entlasten wollen.',
+    items: ['Mitglieder-App für iOS und Android', 'Zutritt per QR-Code', 'Digitale Einweisung', 'Verträge, Tarife und SEPA-Mandate', 'Kurse, Events und Mitteilungen', 'Bis zu 3 Teammitglieder'],
+    highlight: false,
+  },
+  {
+    name: 'Club',
+    monthly: 149,
+    yearly: 124,
+    limit: 'bis 500 aktive Mitglieder',
+    desc: 'Für Clubs mit Randzeiten ohne Personal.',
+    items: ['Alles aus Start', 'Sauna, Räume und Co-Working mit Kontingenten', 'Hilfe-Ruf und Bereitschaftsplan', 'Firmenfitness, Tages- und 10er-Karten', 'Geräte und Übungen', 'Persönliches Dashboard', 'Unbegrenzt viele Teammitglieder'],
+    highlight: true,
+  },
+  {
+    name: 'Pro',
+    monthly: 249,
+    yearly: 208,
+    limit: 'bis 1.500 aktive Mitglieder',
+    desc: 'Für große Anlagen und Multisport-Clubs.',
+    items: ['Alles aus Club', 'Mitglieder-App in Ihrem Branding', 'Playtomic-Anbindung', 'Persönliches Onboarding', 'Bevorzugter Support'],
+    highlight: false,
+  },
+];
+
+const faqs = [
+  {
+    q: 'Welche Hardware brauche ich für den Zutritt?',
+    a: 'Einen Türöffner mit QR-Leser, der den Code an Clubtiq schickt. Clubtiq bietet dafür eine Schnittstelle. Welche Geräte zu Ihrer Tür passen, klären wir in der Demo – die Hardware ist nicht im Monatspreis enthalten.',
+  },
+  {
+    q: 'Was zählt als aktives Mitglied?',
+    a: 'Jede Person mit laufendem Vertrag oder gültiger Karte im jeweiligen Monat. Gekündigte und ehemalige Mitglieder zählen nicht.',
+  },
+  {
+    q: 'Wie schnell kann ich starten?',
+    a: 'Eine Checkliste in der Verwaltung führt Sie durch die Einrichtung: Bereiche, Tarife, Hausordnung, Team. Die meisten Clubs sind in ein bis zwei Wochen startklar. Die einmalige Einrichtung inklusive Datenübernahme kostet ab 299 €.',
+  },
+  {
+    q: 'Können wir unsere bestehenden Mitglieder übernehmen?',
+    a: 'Ja. Wir übernehmen Mitglieder und Verträge aus Ihrem bisherigen System oder aus einer Excel-Liste. Ihre Mitglieder laden danach nur noch die App.',
+  },
+  {
+    q: 'Wie sieht es mit Datenschutz aus?',
+    a: 'Jeder Club sieht ausschließlich seine eigenen Daten – das erzwingt schon die Datenbank. Bankdaten werden verschlüsselt gespeichert. Auskunft und Löschung nach DSGVO erledigen Sie mit einem Klick, gesetzliche Aufbewahrungsfristen berücksichtigt Clubtiq automatisch.',
+  },
+  {
+    q: 'Wie lange bin ich gebunden?',
+    a: 'Bei monatlicher Zahlung können Sie zum Monatsende kündigen. Bei jährlicher Zahlung sparen Sie zwei Monatsbeiträge.',
+  },
+];
+---
+
+<Layout
+  title="Clubtiq – Software für Fitnessstudios und Clubs mit wenig Personal"
+  description="Clubtiq verbindet Mitgliederverwaltung, Zutritt per App, Buchungen und Hilfe-Ruf in einer Lösung – für Fitnessstudios, Padel-Clubs, Saunen und Multisport-Anlagen."
+>
+  <main>
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-court pt-32 pb-20 text-white md:pt-40 md:pb-28">
+      <div class="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-lime/10 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-sm font-medium text-lime">
+            Für Fitnessstudios, Padel-Clubs und Saunen
+          </p>
+          <h1 class="text-4xl font-bold leading-[1.08] md:text-6xl">
+            Ihr Club läuft.<br /><span class="text-lime">Auch wenn keiner da ist.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg text-white/75 md:text-xl">
+            Clubtiq verbindet Mitgliederverwaltung, Zutritt per App, Buchungen und Hilfe-Ruf in einer Lösung. So öffnen Sie länger – ohne mehr Personal.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#demo" class="rounded-lg bg-lime px-6 py-3.5 text-center font-semibold text-court hover:bg-[#d4f06a]">Kostenlose Demo anfragen</a>
+            <a href="#preise" class="rounded-lg border border-white/25 px-6 py-3.5 text-center font-semibold text-white hover:border-white/60">Preise ansehen</a>
+          </div>
+          <p class="mt-6 text-sm text-white/55">Monatlich kündbar · Entwickelt in Deutschland · Datenschutz nach DSGVO eingebaut</p>
+        </div>
+
+        <!-- Produkt-Illustration: Mitglieder-App mit Zugangscode + Benachrichtigung -->
+        <div class="relative mx-auto w-full max-w-sm" aria-hidden="true">
+          <div class="relative mx-auto w-64 rounded-[2.4rem] border-8 border-[#0b1712] bg-[#0b1712] shadow-2xl md:w-72">
+            <div class="overflow-hidden rounded-[1.8rem] bg-[#111315] px-5 pb-8 pt-6">
+              <div class="flex items-center justify-between text-[11px] text-white/50"><span>9:41</span><span>●●●</span></div>
+              <p class="mt-5 text-xs uppercase tracking-wider text-white/45">Ihr Studio</p>
+              <p class="text-lg font-bold">Zutritt</p>
+              <div class="mt-4 rounded-2xl bg-white p-4">
+                <svg viewBox="0 0 21 21" class="h-auto w-full" shape-rendering="crispEdges">
+                  <g fill="#13261d">
+                    <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" />
+                  </g>
+                  <g fill="#fff"><path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" /></g>
+                  <g fill="#13261d">
+                    <path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z" />
+                    <path d="M8 0h1v1H8zM10 1h2v1h-2zM8 2h2v2H8zM11 3h1v3h-1zM9 5h1v1H9zM12 7h2v1h-2zM8 8h3v1H8zM15 8h1v2h-1zM17 8h3v1h-3zM0 8h2v1H0zM3 8h3v1H3zM1 10h2v2H1zM4 10h1v1H4zM6 9h1v3H6zM8 10h1v2H8zM10 10h3v1h-3zM14 11h2v1h-2zM18 10h2v2h-2zM9 12h2v1H9zM12 12h1v2h-1zM16 12h1v1h-1zM19 13h2v1h-2zM8 14h2v1H8zM11 15h3v1h-3zM15 14h2v2h-2zM8 16h1v2H8zM10 17h2v1h-2zM13 17h1v4h-1zM15 17h3v1h-3zM19 16h1v2h-1zM9 19h3v1H9zM15 19h1v2h-1zM17 19h4v1h-4zM18 20h1v1h-1zM20 18h1v1h-1z" />
+                  </g>
+                </svg>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+                <span>Code erneuert sich in 0:42</span>
+                <span class="rounded-full bg-lime/15 px-2 py-0.5 text-lime">gültig</span>
+              </div>
+              <div class="mt-5 grid grid-cols-2 gap-2 text-xs">
+                <div class="rounded-xl bg-white/5 p-3"><p class="text-white/45">Tarif</p><p class="font-semibold">Premium</p></div>
+                <div class="rounded-xl bg-white/5 p-3"><p class="text-white/45">Sauna</p><p class="font-semibold">18:00 gebucht</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -left-4 -bottom-8 w-56 rounded-xl border border-white/10 bg-court-2 p-3.5 text-sm shadow-xl md:-left-12">
+            <p class="flex items-center gap-2 font-semibold"><span class="h-2 w-2 rounded-full bg-lime"></span>Tür geöffnet</p>
+            <p class="mt-1 text-xs text-white/60">Vertrag aktiv · Einweisung bestätigt · Bereich Fitness</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZIELGRUPPEN -->
+    <section class="border-b border-black/5 bg-white">
+      <div class="mx-auto grid max-w-6xl gap-px px-5 py-10 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
+        {audiences.map((a) => (
+          <div class="py-3 lg:px-4">
+            <p class="font-semibold text-court">{a.title}</p>
+            <p class="mt-1 text-sm text-zinc-600">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FUNKTIONEN -->
+    <section id="funktionen" class="py-24 md:py-28">
+      <div class="mx-auto max-w-6xl px-5 md:px-8">
+        <div class="max-w-2xl" data-reveal>
+          <p class="text-sm font-semibold uppercase tracking-wider text-lime-text">Funktionen</p>
+          <h2 class="mt-3 text-3xl font-bold text-court md:text-5xl">Alles, was Ihr Club braucht. In einer App.</h2>
+          <p class="mt-5 text-lg text-zinc-600">Eine Verwaltung im Browser für Ihr Team, eine App für Ihre Mitglieder. Keine Insellösungen, keine doppelte Pflege.</p>
+        </div>
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f, i) => (
+            <article class="rounded-xl border border-black/5 bg-white p-6 shadow-sm" data-reveal data-delay={String((i % 3) * 100)}>
+              <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-court text-lime">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={f.icon} /></svg>
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-court">{f.title}</h3>
+              <p class="mt-2 leading-relaxed text-zinc-600">{f.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SO GEHT'S -->
+    <section id="so-gehts" class="bg-court py-24 text-white md:py-28">
+      <div class="mx-auto max-w-6xl px-5 md:px-8">
+        <div class="max-w-2xl" data-reveal>
+          <p class="text-sm font-semibold uppercase tracking-wider text-lime">So geht's</p>
+          <h2 class="mt-3 text-3xl font-bold md:text-5xl">Weniger Tresen. Mehr Club.</h2>
+          <p class="mt-5 text-lg text-white/70">Vom ersten Download bis zur offenen Tür – ohne dass jemand von Ihrem Team danebenstehen muss.</p>
+        </div>
+        <ol class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li class="rounded-xl border border-white/10 bg-court-2 p-6" data-reveal data-delay={String(i * 100)}>
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime font-bold text-court">{s.n}</span>
+              <h3 class="mt-5 text-lg font-semibold">{s.title}</h3>
+              <p class="mt-2 leading-relaxed text-white/70">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- VERWALTUNG -->
+    <section class="py-24 md:py-28">
+      <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
+        <div data-reveal>
+          <p class="text-sm font-semibold uppercase tracking-wider text-lime-text">Für Ihr Team</p>
+          <h2 class="mt-3 text-3xl font-bold text-court md:text-5xl">Die Verwaltung, die mitdenkt.</h2>
+          <ul class="mt-8 space-y-4 text-lg text-zinc-700">
+            <li class="flex gap-3"><span class="mt-1.5 h-2.5 w-2.5 flex-none rounded-full bg-lime-text"></span>Eine Checkliste führt durch die Einrichtung – vom ersten Bereich bis zur Hausordnung.</li>
+            <li class="flex gap-3"><span class="mt-1.5 h-2.5 w-2.5 flex-none rounded-full bg-lime-text"></span>Läuft im Browser auf Laptop und Tablet, ohne Installation.</li>
+            <li class="flex gap-3"><span class="mt-1.5 h-2.5 w-2.5 flex-none rounded-full bg-lime-text"></span>Rollen für Inhaber, Trainer und Service – jeder sieht nur, was er braucht.</li>
+            <li class="flex gap-3"><span class="mt-1.5 h-2.5 w-2.5 flex-none rounded-full bg-lime-text"></span>Bereitschaftsplan mit Übernahme der Vorwoche in einem Klick.</li>
+          </ul>
+        </div>
+        <!-- Illustration: Dashboard -->
+        <div class="rounded-2xl border border-black/5 bg-white p-3 shadow-xl" aria-hidden="true" data-reveal data-delay="100">
+          <div class="flex overflow-hidden rounded-xl">
+            <div class="hidden w-36 flex-none flex-col gap-2 bg-court p-4 text-xs text-white/70 sm:flex">
+              <span class="mb-3 font-bold text-white">clubtiq</span>
+              <span class="rounded-md bg-white/10 px-2 py-1.5 text-lime">Übersicht</span>
+              <span class="px-2 py-1.5">Mitglieder</span>
+              <span class="px-2 py-1.5">Kurse</span>
+              <span class="px-2 py-1.5">Belegung</span>
+              <span class="px-2 py-1.5">Hilfe</span>
+            </div>
+            <div class="flex-1 bg-paper p-4">
+              <p class="text-sm font-semibold text-court">Guten Morgen 👋</p>
+              <div class="mt-3 grid grid-cols-3 gap-2">
+                <div class="rounded-lg bg-white p-3"><p class="text-[10px] text-zinc-500">Besuche heute</p><p class="text-xl font-bold text-court">184</p></div>
+                <div class="rounded-lg bg-white p-3"><p class="text-[10px] text-zinc-500">Aktive Verträge</p><p class="text-xl font-bold text-court">412</p></div>
+                <div class="rounded-lg bg-white p-3"><p class="text-[10px] text-zinc-500">Sauna belegt</p><p class="text-xl font-bold text-court">68 %</p></div>
+              </div>
+              <div class="mt-2 rounded-lg bg-white p-3">
+                <p class="text-[10px] text-zinc-500">Besuche je Stunde</p>
+                <div class="mt-2 flex h-20 items-end gap-1">
+                  {[20, 35, 60, 45, 30, 25, 40, 55, 80, 95, 70, 40].map((h) => (
+                    <span class="flex-1 rounded-sm bg-lime-text/80" style={`height:${h}%`}></span>
+                  ))}
+                </div>
+              </div>
+              <div class="mt-2 flex items-center justify-between rounded-lg bg-white p-3 text-xs">
+                <span class="text-zinc-600">Hilfe-Anfrage · Sauna 2</span>
+                <span class="rounded-full bg-lime px-2 py-0.5 font-medium text-court">übernommen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREISE -->
+    <section id="preise" class="border-y border-black/5 bg-white py-24 md:py-28">
+      <div class="mx-auto max-w-6xl px-5 md:px-8">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <p class="text-sm font-semibold uppercase tracking-wider text-lime-text">Preise</p>
+          <h2 class="mt-3 text-3xl font-bold text-court md:text-5xl">Fair und planbar.</h2>
+          <p class="mt-5 text-lg text-zinc-600">Ein fester Monatspreis je Club. Keine Gebühren pro Zutritt oder Buchung.</p>
+          <div class="mt-8 inline-flex rounded-lg bg-paper p-1 text-sm font-medium" role="group" aria-label="Zahlweise">
+            <button type="button" data-billing="monthly" class="billing-btn rounded-md px-4 py-2" aria-pressed="true">Monatlich</button>
+            <button type="button" data-billing="yearly" class="billing-btn rounded-md px-4 py-2" aria-pressed="false">Jährlich <span class="text-lime-text">– 2 Monate gratis</span></button>
+          </div>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+          {plans.map((p) => (
+            <div class:list={['relative flex flex-col rounded-2xl p-8', p.highlight ? 'bg-court text-white shadow-2xl lg:-my-4 lg:py-12' : 'border border-black/10 bg-paper']}>
+              {p.highlight && <span class="absolute -top-3 left-8 rounded-full bg-lime px-3 py-1 text-xs font-semibold text-court">Am beliebtesten</span>}
+              <h3 class:list={['text-xl font-bold', p.highlight ? 'text-white' : 'text-court']}>{p.name}</h3>
+              <p class:list={['mt-1 text-sm', p.highlight ? 'text-white/70' : 'text-zinc-600']}>{p.desc}</p>
+              <p class="mt-6 flex items-baseline gap-1">
+                <span class="text-5xl font-bold tracking-tight" data-price data-monthly={p.monthly} data-yearly={p.yearly}>{p.monthly}</span>
+                <span class="text-2xl font-bold">€</span>
+                <span class:list={['ml-1 text-sm', p.highlight ? 'text-white/70' : 'text-zinc-600']}>/ Monat</span>
+              </p>
+              <p class:list={['mt-1 text-xs', p.highlight ? 'text-white/60' : 'text-zinc-500']}>
+                zzgl. MwSt. · <span data-billing-note>monatlich kündbar</span>
+              </p>
+              <p class:list={['mt-4 inline-flex w-fit rounded-md px-2.5 py-1 text-sm font-medium', p.highlight ? 'bg-white/10 text-lime' : 'bg-white text-court']}>{p.limit}</p>
+              <ul class="mt-6 flex-1 space-y-3 text-sm">
+                {p.items.map((it) => (
+                  <li class="flex gap-2.5">
+                    <svg viewBox="0 0 24 24" class:list={['mt-0.5 h-4 w-4 flex-none', p.highlight ? 'text-lime' : 'text-lime-text']} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                    <span class={p.highlight ? 'text-white/85' : 'text-zinc-700'}>{it}</span>
+                  </li>
+                ))}
+              </ul>
+              <a href="#demo" class:list={['mt-8 rounded-lg px-5 py-3 text-center font-semibold', p.highlight ? 'bg-lime text-court hover:bg-[#d4f06a]' : 'bg-court text-white hover:bg-court-2']}>Demo anfragen</a>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-black/10 p-6 md:flex-row md:items-center md:p-8">
+          <div>
+            <p class="font-semibold text-court">Mehr als 1.500 Mitglieder oder mehrere Standorte?</p>
+            <p class="mt-1 text-zinc-600">Wir machen Ihnen ein Angebot, das zu Ihrer Kette passt.</p>
+          </div>
+          <a href="#demo" class="rounded-lg border border-court px-5 py-2.5 font-semibold text-court hover:bg-court hover:text-white">Angebot anfragen</a>
+        </div>
+        <p class="mt-6 text-center text-sm text-zinc-500">Einmalige Einrichtung inklusive Datenübernahme ab 299 €. Zutrittshardware nicht enthalten.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 md:py-28">
+      <div class="mx-auto max-w-3xl px-5 md:px-8">
+        <div data-reveal>
+          <p class="text-sm font-semibold uppercase tracking-wider text-lime-text">FAQ</p>
+          <h2 class="mt-3 text-3xl font-bold text-court md:text-5xl">Häufige Fragen</h2>
+        </div>
+        <div class="mt-10 divide-y divide-black/10 border-y border-black/10">
+          {faqs.map((f) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-court [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <svg viewBox="0 0 24 24" class="h-5 w-5 flex-none transition-transform group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </summary>
+              <p class="mt-3 leading-relaxed text-zinc-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" class="bg-court py-24 text-white md:py-28">
+      <div class="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-2">
+        <div data-reveal>
+          <p class="text-sm font-semibold uppercase tracking-wider text-lime">Demo</p>
+          <h2 class="mt-3 text-3xl font-bold md:text-5xl">Sehen Sie Clubtiq in 30 Minuten.</h2>
+          <p class="mt-5 text-lg text-white/70">Wir zeigen Ihnen Verwaltung und Mitglieder-App an einem Beispiel-Club, der Ihrem ähnelt, und beantworten Ihre Fragen – unverbindlich und kostenlos.</p>
+          <ul class="mt-8 space-y-3 text-white/80">
+            <li class="flex gap-3"><span class="text-lime">✓</span>Live-Demo per Video oder bei Ihnen vor Ort</li>
+            <li class="flex gap-3"><span class="text-lime">✓</span>Ehrliche Einschätzung, ob Clubtiq zu Ihrem Club passt</li>
+            <li class="flex gap-3"><span class="text-lime">✓</span>Persönlicher Ansprechpartner statt Callcenter</li>
+          </ul>
+          <p class="mt-8 text-white/60">Lieber direkt schreiben? <a href={`mailto:${CONTACT_EMAIL}`} class="text-lime underline-offset-4 hover:underline">{CONTACT_EMAIL}</a></p>
+        </div>
+
+        <form id="demo-form" class="space-y-4 rounded-2xl bg-white p-6 text-ink md:p-8" method="POST" action={FORM_ENDPOINT || undefined} data-endpoint={FORM_ENDPOINT} data-mail={CONTACT_EMAIL} data-reveal data-delay="100">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block text-sm font-medium text-court">Name
+              <input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-lg border border-zinc-300 px-3.5 py-2.5 font-normal focus:border-lime-text focus:outline-none" />
+            </label>
+            <label class="block text-sm font-medium text-court">Club / Studio
+              <input name="club" required autocomplete="organization" class="mt-1.5 w-full rounded-lg border border-zinc-300 px-3.5 py-2.5 font-normal focus:border-lime-text focus:outline-none" />
+            </label>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block text-sm font-medium text-court">E-Mail
+              <input name="email" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-lg border border-zinc-300 px-3.5 py-2.5 font-normal focus:border-lime-text focus:outline-none" />
+            </label>
+            <label class="block text-sm font-medium text-court">Telefon <span class="font-normal text-zinc-500">(optional)</span>
+              <input name="phone" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-lg border border-zinc-300 px-3.5 py-2.5 font-normal focus:border-lime-text focus:outline-none" />
+            </label>
+          </div>
+          <label class="block text-sm font-medium text-court">Anzahl Mitglieder
+            <select name="mitglieder" class="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 font-normal focus:border-lime-text focus:outline-none">
+              <option>bis 150</option>
+              <option>150 – 500</option>
+              <option>500 – 1.500</option>
+              <option>mehr als 1.500</option>
+              <option>noch in Gründung</option>
+            </select>
+          </label>
+          <label class="block text-sm font-medium text-court">Nachricht <span class="font-normal text-zinc-500">(optional)</span>
+            <textarea name="message" rows="4" class="mt-1.5 w-full rounded-lg border border-zinc-300 px-3.5 py-2.5 font-normal focus:border-lime-text focus:outline-none" placeholder="Was für ein Club sind Sie, und was soll Clubtiq für Sie lösen?"></textarea>
+          </label>
+          <p class="text-xs text-zinc-500">Mit dem Absenden stimmen Sie zu, dass wir Ihre Angaben zur Bearbeitung der Anfrage verwenden. Mehr dazu in der <a href="/datenschutz/" class="underline">Datenschutzerklärung</a>.</p>
+          <button type="submit" class="w-full rounded-lg bg-court px-5 py-3.5 font-semibold text-white hover:bg-court-2">Demo anfragen</button>
+          <p id="form-success" class="hidden rounded-lg bg-lime/25 p-3 text-center text-sm font-medium text-court" role="status">Danke! Wir melden uns innerhalb eines Werktags bei Ihnen.</p>
+          <p id="form-error" class="hidden rounded-lg bg-red-50 p-3 text-center text-sm text-red-800" role="alert">Das hat leider nicht geklappt. Schreiben Sie uns bitte direkt an {CONTACT_EMAIL}.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  /* Preise: monatlich / jährlich umschalten */
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.billing-btn');
+  function setBilling(mode: string) {
+    buttons.forEach((b) => {
+      const active = b.dataset.billing === mode;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('bg-white', active);
+      b.classList.toggle('shadow-sm', active);
+      b.classList.toggle('text-court', active);
+      b.classList.toggle('text-zinc-500', !active);
+    });
+    document.querySelectorAll<HTMLElement>('[data-price]').forEach((el) => {
+      el.textContent = (mode === 'yearly' ? el.dataset.yearly : el.dataset.monthly) ?? '';
+    });
+    document.querySelectorAll<HTMLElement>('[data-billing-note]').forEach((el) => {
+      el.textContent = mode === 'yearly' ? 'bei jährlicher Zahlung' : 'monatlich kündbar';
+    });
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => setBilling(b.dataset.billing ?? 'monthly')));
+  setBilling('monthly');
+
+  /* Demo-Formular: an Formspree senden, sonst vorausgefüllte E-Mail öffnen */
+  const form = document.querySelector<HTMLFormElement>('#demo-form');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const endpoint = form.dataset.endpoint;
+    const ok = document.querySelector('#form-success');
+    const err = document.querySelector('#form-error');
+    if (!endpoint) {
+      const lines = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
+      const subject = encodeURIComponent(`Demo-Anfrage: ${data.get('club') ?? ''}`);
+      window.location.href = `mailto:${form.dataset.mail}?subject=${subject}&body=${encodeURIComponent(lines)}`;
+      return;
+    }
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      ok?.classList.remove('hidden');
+      err?.classList.add('hidden');
+    } catch {
+      err?.classList.remove('hidden');
+      ok?.classList.add('hidden');
+    }
+  });
+</script>

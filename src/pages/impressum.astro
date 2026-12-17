@@ -1,0 +1,29 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { CONTACT_EMAIL } from '../config';
+---
+
+<LegalPage title="Impressum – Clubtiq" description="Impressum von Clubtiq, einem Produkt der HIKES DIGITAL GmbH" heading="Impressum" sub="Angaben gemäß § 5 DDG">
+  <section>
+    <h2>HIKES DIGITAL GmbH</h2>
+    <p>Josef-Maier-Str. 21<br />88682 Salem<br />Deutschland</p>
+    <p>Telefon: <a href="tel:+4917655735688">0176 55735688</a><br />E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <p>Handelsregister: HRB 728466<br />Registergericht: Amtsgericht Freiburg</p>
+    <p>Vertreten durch: Maik Pfäffle</p>
+  </section>
+
+  <section>
+    <h2>Umsatzsteuer-ID</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE361052065</p>
+  </section>
+
+  <section>
+    <h2>Verantwortlich für den Inhalt</h2>
+    <p>Maik Pfäffle, Anschrift wie oben</p>
+  </section>
+
+  <section>
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </section>
+</LegalPage>
