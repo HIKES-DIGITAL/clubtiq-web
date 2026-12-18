@@ -89,7 +89,7 @@ const audiences = [
 ];
 
 const steps = [
-  { n: '1', title: 'Registrieren', text: 'Das Mitglied lädt die Clubtiq-App, scannt den QR-Code an Ihrem Eingang und bestätigt seine E-Mail. Clubtiq verknüpft es automatisch mit seinem Vertrag.' },
+  { n: '1', title: 'Registrieren', text: 'Das Mitglied lädt die Clubtiq-App, scannt den QR-Code an Ihrem Eingang und bestätigt seine E-Mail. Ist es noch kein Mitglied, schließt es den Vertrag auf Wunsch direkt in der App ab.' },
   { n: '2', title: 'Einweisen', text: 'Hausordnung und Bereichsregeln liest und bestätigt es direkt in der App – einmal, und erneut, wenn Sie etwas Wichtiges ändern.' },
   { n: '3', title: 'Reinkommen', text: 'Am Eingang zeigt es den Zugangscode. Clubtiq prüft in Sekunden, ob alles passt, und öffnet die Tür.' },
   { n: '4', title: 'Hilfe holen', text: 'Klemmt etwas, meldet es sich per App. Ihre Bereitschaft bekommt sofort Bescheid – auch nachts.' },
@@ -102,7 +102,7 @@ const plans = [
     yearly: 66,
     limit: 'bis 150 aktive Mitglieder',
     desc: 'Für kleine Clubs, die den Tresen entlasten wollen.',
-    items: ['Clubtiq-App für Ihre Mitglieder (iOS und Android)', 'Zutritt per QR-Code', 'Digitale Einweisung', 'Verträge, Tarife und SEPA-Mandate', 'Kurse, Events und Mitteilungen', 'Bis zu 3 Teammitglieder'],
+    items: ['Clubtiq-App für Ihre Mitglieder (iOS und Android)', 'Zutritt per QR-Code', 'Digitale Einweisung', 'Verträge, Tarife und SEPA-Mandate', 'Digitaler Vertragsabschluss in der App (optional)', 'Kurse, Events und Mitteilungen', 'Bis zu 3 Teammitglieder'],
     highlight: false,
   },
   {
@@ -151,6 +151,10 @@ const faqs = [
     a: 'Im Standard nutzen alle Clubs die Clubtiq-App – Ihr Studio erscheint darin mit Ihrem Logo, und Ihre Mitglieder finden Sie per QR-Code am Eingang. Für Ketten und große Anlagen bauen wir auf Wunsch eine eigene App mit Ihrem Namen, Logo und Ihren Farben im App Store. Das ist nicht Teil der Pakete, wir machen Ihnen dafür ein individuelles Angebot.',
   },
   {
+    q: 'Können neue Mitglieder direkt in der App unterschreiben?',
+    a: 'Ja, wenn Sie das möchten. Interessenten wählen in der App einen Ihrer Tarife, geben ihre Daten ein, erteilen das SEPA-Lastschriftmandat und schließen den Vertrag ab – der Vertrag gilt sofort, die Tür öffnet sich ab Vertragsbeginn. Widerruf und Kündigung per Knopf (§ 312k BGB) sind eingebaut. Sie entscheiden selbst, ob Sie den digitalen Abschluss anbieten oder Verträge weiter vor Ort machen.',
+  },
+  {
     q: 'Wie lange bin ich gebunden?',
     a: 'Bei monatlicher Zahlung können Sie zum Monatsende kündigen. Bei jährlicher Zahlung sparen Sie zwei Monatsbeiträge.',
   },
@@ -174,7 +178,7 @@ const faqs = [
             Ihr Club läuft.<br /><span class="text-lime">Auch wenn keiner da ist.</span>
           </h1>
           <p class="mt-6 max-w-xl text-lg text-white/75 md:text-xl">
-            Clubtiq verbindet Mitgliederverwaltung, Zutritt per App, Buchungen und Hilfe-Ruf in einer Lösung. So öffnen Sie länger – ohne mehr Personal.
+            Clubtiq verbindet Mitgliederverwaltung, digitalen Vertragsabschluss, Zutritt per App, Buchungen und Hilfe-Ruf in einer Lösung. So öffnen Sie länger – ohne mehr Personal.
           </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="#demo" class="rounded-lg bg-lime px-6 py-3.5 text-center font-semibold text-court hover:bg-[#d4f06a]">Kostenlose Demo anfragen</a>
@@ -240,7 +244,22 @@ const faqs = [
           <h2 class="mt-3 text-3xl font-bold text-court md:text-5xl">Alles, was Ihr Club braucht. In einer App.</h2>
           <p class="mt-5 text-lg text-zinc-600">Eine Verwaltung im Browser für Ihr Team, eine App für Ihre Mitglieder. Keine Insellösungen, keine doppelte Pflege.</p>
         </div>
-        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Hervorgehoben: digitaler Vertragsabschluss -->
+        <div class="mt-14 grid items-center gap-8 overflow-hidden rounded-2xl bg-court p-8 text-white md:p-10 lg:grid-cols-[1.2fr_1fr]" data-reveal>
+          <div>
+            <p class="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-court">Auf Wunsch</p>
+            <h3 class="mt-4 text-2xl font-bold md:text-3xl">Mitglied werden, ohne dass jemand am Tresen steht.</h3>
+            <p class="mt-4 text-lg text-white/75">Interessenten schließen den Vertrag direkt in der App ab – rund um die Uhr, auch sonntags um 22 Uhr. Kein Papier, kein Abtippen, kein verlorenes Formular.</p>
+          </div>
+          <ul class="space-y-3 text-white/85">
+            <li class="flex gap-3"><span class="mt-0.5 text-lime">✓</span>Tarif in der App wählen, Daten eingeben, fertig</li>
+            <li class="flex gap-3"><span class="mt-0.5 text-lime">✓</span>SEPA-Lastschriftmandat digital erteilt</li>
+            <li class="flex gap-3"><span class="mt-0.5 text-lime">✓</span>Vertrag gilt sofort – die Tür öffnet ab Vertragsbeginn</li>
+            <li class="flex gap-3"><span class="mt-0.5 text-lime">✓</span>Widerruf und Kündigungsbutton nach § 312k BGB eingebaut</li>
+          </ul>
+        </div>
+
+        <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
             <article class="rounded-xl border border-black/5 bg-white p-6 shadow-sm" data-reveal data-delay={String((i % 3) * 100)}>
               <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-court text-lime">
