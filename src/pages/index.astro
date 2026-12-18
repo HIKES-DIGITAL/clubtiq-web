@@ -14,7 +14,7 @@ const icon = {
   lifebuoy: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24',
   chart: 'M3 3v18h18M7 15l4-4 3 3 5-6',
   shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
-  palette: 'M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22zM7.5 10.5h.01M10.5 7h.01M15 7.5h.01',
+  phone: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',
   racket: 'M14.5 3.5a6 6 0 0 1 0 8.5l-1.5 1.5a6 6 0 0 1-8.5-8.5L6 3.5a6 6 0 0 1 8.5 0zM6.5 14.5L3 21M20 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
 };
 
@@ -70,9 +70,9 @@ const features = [
     text: 'Platzbuchungen aus Playtomic erscheinen in Clubtiq und öffnen die Tür zur richtigen Zeit. Ihre Mitglieder buchen weiter wie gewohnt.',
   },
   {
-    icon: icon.palette,
-    title: 'Ihre Marke in der App',
-    text: 'Die Mitglieder-App zeigt Ihr Logo und Ihre Farben. Für Ihre Mitglieder ist es Ihre App – nicht unsere.',
+    icon: icon.phone,
+    title: 'Eine App für alle Clubs',
+    text: 'Ihre Mitglieder nutzen die Clubtiq-App für iOS und Android, Ihr Studio erscheint darin mit Ihrem Logo. Hinzufügen per QR-Code am Eingang – wer mehrere Clubs besucht, wechselt mit einem Tipp.',
   },
   {
     icon: icon.shield,
@@ -89,7 +89,7 @@ const audiences = [
 ];
 
 const steps = [
-  { n: '1', title: 'Registrieren', text: 'Das Mitglied lädt Ihre App, legt ein Konto an und bestätigt seine E-Mail. Clubtiq verknüpft es automatisch mit seinem Vertrag.' },
+  { n: '1', title: 'Registrieren', text: 'Das Mitglied lädt die Clubtiq-App, scannt den QR-Code an Ihrem Eingang und bestätigt seine E-Mail. Clubtiq verknüpft es automatisch mit seinem Vertrag.' },
   { n: '2', title: 'Einweisen', text: 'Hausordnung und Bereichsregeln liest und bestätigt es direkt in der App – einmal, und erneut, wenn Sie etwas Wichtiges ändern.' },
   { n: '3', title: 'Reinkommen', text: 'Am Eingang zeigt es den Zugangscode. Clubtiq prüft in Sekunden, ob alles passt, und öffnet die Tür.' },
   { n: '4', title: 'Hilfe holen', text: 'Klemmt etwas, meldet es sich per App. Ihre Bereitschaft bekommt sofort Bescheid – auch nachts.' },
@@ -102,7 +102,7 @@ const plans = [
     yearly: 66,
     limit: 'bis 150 aktive Mitglieder',
     desc: 'Für kleine Clubs, die den Tresen entlasten wollen.',
-    items: ['Mitglieder-App für iOS und Android', 'Zutritt per QR-Code', 'Digitale Einweisung', 'Verträge, Tarife und SEPA-Mandate', 'Kurse, Events und Mitteilungen', 'Bis zu 3 Teammitglieder'],
+    items: ['Clubtiq-App für Ihre Mitglieder (iOS und Android)', 'Zutritt per QR-Code', 'Digitale Einweisung', 'Verträge, Tarife und SEPA-Mandate', 'Kurse, Events und Mitteilungen', 'Bis zu 3 Teammitglieder'],
     highlight: false,
   },
   {
@@ -120,7 +120,7 @@ const plans = [
     yearly: 208,
     limit: 'bis 1.500 aktive Mitglieder',
     desc: 'Für große Anlagen und Multisport-Clubs.',
-    items: ['Alles aus Club', 'Mitglieder-App in Ihrem Branding', 'Playtomic-Anbindung', 'Persönliches Onboarding', 'Bevorzugter Support'],
+    items: ['Alles aus Club', 'Playtomic-Anbindung', 'Persönliches Onboarding', 'Bevorzugter Support'],
     highlight: false,
   },
 ];
@@ -140,11 +140,15 @@ const faqs = [
   },
   {
     q: 'Können wir unsere bestehenden Mitglieder übernehmen?',
-    a: 'Ja. Wir übernehmen Mitglieder und Verträge aus Ihrem bisherigen System oder aus einer Excel-Liste. Ihre Mitglieder laden danach nur noch die App.',
+    a: 'Ja. Wir übernehmen Mitglieder und Verträge aus Ihrem bisherigen System oder aus einer Excel-Liste. Ihre Mitglieder laden danach die Clubtiq-App und fügen Ihr Studio per QR-Code hinzu.',
   },
   {
     q: 'Wie sieht es mit Datenschutz aus?',
     a: 'Jeder Club sieht ausschließlich seine eigenen Daten – das erzwingt schon die Datenbank. Bankdaten werden verschlüsselt gespeichert. Auskunft und Löschung nach DSGVO erledigen Sie mit einem Klick, gesetzliche Aufbewahrungsfristen berücksichtigt Clubtiq automatisch.',
+  },
+  {
+    q: 'Bekommen wir eine eigene App mit unserem Namen?',
+    a: 'Im Standard nutzen alle Clubs die Clubtiq-App – Ihr Studio erscheint darin mit Ihrem Logo, und Ihre Mitglieder finden Sie per QR-Code am Eingang. Für Ketten und große Anlagen bauen wir auf Wunsch eine eigene App mit Ihrem Namen, Logo und Ihren Farben im App Store. Das ist nicht Teil der Pakete, wir machen Ihnen dafür ein individuelles Angebot.',
   },
   {
     q: 'Wie lange bin ich gebunden?',
@@ -362,10 +366,10 @@ const faqs = [
 
         <div class="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-black/10 p-6 md:flex-row md:items-center md:p-8">
           <div>
-            <p class="font-semibold text-court">Mehr als 1.500 Mitglieder oder mehrere Standorte?</p>
-            <p class="mt-1 text-zinc-600">Wir machen Ihnen ein Angebot, das zu Ihrer Kette passt.</p>
+            <p class="font-semibold text-court">Mehr als 1.500 Mitglieder, mehrere Standorte oder eine eigene App?</p>
+            <p class="mt-1 text-zinc-600">Für Großkunden gibt es die Mitglieder-App auch mit Ihrem Namen und Ihren Farben im App Store – als individuelles Angebot.</p>
           </div>
-          <a href="#demo" class="rounded-lg border border-court px-5 py-2.5 font-semibold text-court hover:bg-court hover:text-white">Angebot anfragen</a>
+          <a href="#demo" class="whitespace-nowrap rounded-lg border border-court px-5 py-2.5 font-semibold text-court hover:bg-court hover:text-white">Angebot anfragen</a>
         </div>
         <p class="mt-6 text-center text-sm text-zinc-500">Einmalige Einrichtung inklusive Datenübernahme ab 299 €. Zutrittshardware nicht enthalten.</p>
       </div>
